@@ -9,7 +9,7 @@ void loadinUploadFile(BuildContext context) {
         shape:
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(15.0)),
         title: TextFitsole(
-            text: 'Uploading Image', color: ColorsFrave.primaryColorFrave),
+            text: 'Uploading Image', color: ColorsFrave.primaryColorFitsole),
         content: Container(
           height: 200,
           width: 350,
@@ -35,7 +35,7 @@ void loadinUploadFile(BuildContext context) {
                               stops: [value, value],
                               center: Alignment.center,
                               colors: [
-                                ColorsFrave.primaryColorFrave,
+                                ColorsFrave.primaryColorFitsole,
                                 Colors.transparent
                               ]).createShader(rect);
                         },
@@ -43,7 +43,7 @@ void loadinUploadFile(BuildContext context) {
                           height: 230,
                           width: 230,
                           decoration: BoxDecoration(
-                              color: ColorsFrave.primaryColorFrave,
+                              color: ColorsFrave.primaryColorFitsole,
                               shape: BoxShape.circle),
                         ),
                       ),

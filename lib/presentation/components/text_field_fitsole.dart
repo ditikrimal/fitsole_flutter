@@ -23,7 +23,7 @@ class TextFormFrave extends StatelessWidget {
     return TextFormField(
       controller: controller,
       style: GoogleFonts.getFont('Roboto', fontSize: 17),
-      cursorColor: ColorsFrave.secundaryColorFrave,
+      cursorColor: ColorsFrave.secondaryColorFitsole,
       obscureText: isPassword,
       keyboardType: keyboardType,
       decoration: InputDecoration(

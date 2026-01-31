@@ -1,4 +1,3 @@
-// lib/domain/blocs/product/ProductEvent.dart
 part of 'ProductBloc.dart';
 
 abstract class ProductEvent extends Equatable {
@@ -34,4 +33,31 @@ class LoadMoreProducts extends ProductEvent {
 
   @override
   List<Object> get props => [];
+}
+
+class FilterByBrandsEvent extends ProductEvent {
+  final String selectedBrand;
+
+  const FilterByBrandsEvent(this.selectedBrand);
+
+  @override
+  List<Object> get props => [selectedBrand];
+}
+
+class FilterByCategoriesEvent extends ProductEvent {
+  final String selectedCategory;
+
+  const FilterByCategoriesEvent(this.selectedCategory);
+
+  @override
+  List<Object> get props => [selectedCategory];
+}
+
+class SearchProducts extends ProductEvent {
+  final String query;
+
+  const SearchProducts(this.query);
+
+  @override
+  List<Object> get props => [query];
 }

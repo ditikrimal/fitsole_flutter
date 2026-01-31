@@ -1,47 +1,46 @@
-import 'dart:async';
-
-import 'package:bloc/bloc.dart';
-import 'package:fitsole_flutter/domain/models/card/credit_card_frave.dart';
-import 'package:meta/meta.dart';
-
-part 'cart_event.dart';
-part 'cart_state.dart';
+import 'package:fitsole_flutter/domain/blocs/cart/cart_event.dart';
+import 'package:fitsole_flutter/domain/blocs/cart/cart_state.dart';
+import 'package:fitsole_flutter/domain/services/user_services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CartBloc extends Bloc<CartEvent, CartState> {
-  CartBloc() : super(CartInitial()) {
-    on<OnSelectCardEvent>(_selectCard);
-    on<OnMakePaymentEvent>(_makePayment);
-  }
+  final UserServices userServices;
 
-  Future<void> _selectCard(
-      OnSelectCardEvent event, Emitter<CartState> emit) async {
-    emit(SetActiveCardState(active: true, creditCard: event.creditCardFrave));
-  }
+  CartBloc(this.userServices) : super(CartLoadingState()) {
+    on<FetchCartItemsEvent>((event, emit) async {
+      try {
+        final cartItems = await userServices.fetchCartItems();
+        emit(CartLoadedState(
+          cartItems,
+        ));
+      } catch (e) {
+        print(e);
+        emit(CartErrorState(e.toString()));
+      }
+    });
 
-  Future<void> _makePayment(
-      OnMakePaymentEvent event, Emitter<CartState> emit) async {
-    try {
-      emit(LoadingPaymentState());
+    on<AddToCartEvent>((event, emit) async {
+      try {
+        await userServices.addToCart(
+            event.productId, event.quantity, event.size, event.color);
+        add(FetchCartItemsEvent());
+        emit(CartSuccessState('Product added to cart successfully'));
+      } catch (e) {
+        emit(CartErrorState(e.toString()));
+      }
+    });
 
-      // final mesAnio = event.creditCardFrave.expiracyDate.split('/');
-
-      // final resp = await stripeService.payWithCardExists(
-      //   amount: event.amount,
-      //   currency: state.currency,
-      //   creditCard: CreditCard(
-      //     number: event.creditCardFrave.cardNumber,
-      //     expMonth: int.parse(mesAnio[0]),
-      //     expYear: int.parse(mesAnio[1]),
-      //   )
-      // );
-
-      // if( resp.ok ){
-      //   emit(SuccessPaymentState());
-      // } else {
-      //   emit(FailurePaymentState(resp.msg));
-      // }
-    } catch (e) {
-      emit(FailurePaymentState(e.toString()));
-    }
+    on<RemoveFromCartEvent>((event, emit) async {
+      try {
+        await userServices.removeFromCart(
+            event.productId, event.size, event.color);
+        add(FetchCartItemsEvent());
+        emit(CartSuccessState(
+          'Product removed from cart successfully',
+        ));
+      } catch (e) {
+        emit(CartErrorState(e.toString()));
+      }
+    });
   }
 }

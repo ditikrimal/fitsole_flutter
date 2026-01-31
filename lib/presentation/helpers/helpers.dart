@@ -1,7 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:fitsole_flutter/data/env/env.dart';
 import 'package:fitsole_flutter/domain/blocs/blocs.dart';
-import 'package:fitsole_flutter/domain/models/response/response_categories_home.dart';
 import 'package:fitsole_flutter/domain/services/services.dart';
 import 'package:fitsole_flutter/presentation/components/shimmer_fitsole.dart';
 import 'package:fitsole_flutter/presentation/components/widgets.dart';
@@ -19,6 +18,5 @@ part 'error_message.dart';
 part 'modal_warning.dart';
 part 'loading_upload.dart';
 part 'modal_add_cart.dart';
-part 'access_permission.dart';
 part 'modal_picture.dart';
 part 'modal_loading_short.dart';

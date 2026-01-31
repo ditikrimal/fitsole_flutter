@@ -3,18 +3,42 @@ part of 'home_widgets.dart';
 class BrandFilterWidget extends StatefulWidget {
   final List<Brand> brands;
   final bool isLoading;
+  final ValueChanged<Set<Brand>>? onSelectedBrandsChanged;
+  final void Function(Brand)? onBrandSelected; // New callback for navigation
 
-  const BrandFilterWidget(
-      {Key? key, required this.brands, this.isLoading = false})
-      : super(key: key);
+  const BrandFilterWidget({
+    Key? key,
+    required this.brands,
+    this.isLoading = false,
+    this.onSelectedBrandsChanged,
+    this.onBrandSelected, // Add the callback here
+  }) : super(key: key);
 
   @override
   State<BrandFilterWidget> createState() => _BrandFilterWidgetState();
 }
 
 class _BrandFilterWidgetState extends State<BrandFilterWidget> {
+  final Set<Brand> _selectedBrands = {};
+
   void _onBrandTap(Brand brand) {
-    print('Brand Pressed: ');
+    setState(() {
+      if (_selectedBrands.contains(brand)) {
+        _selectedBrands.remove(brand);
+      } else {
+        _selectedBrands.add(brand);
+      }
+    });
+
+    // Notify the parent widget about the change in selected brands
+    if (widget.onSelectedBrandsChanged != null) {
+      widget.onSelectedBrandsChanged!(_selectedBrands);
+    }
+
+    // Navigate to the brand-specific page
+    if (widget.onBrandSelected != null) {
+      widget.onBrandSelected!(brand); // Call the navigation function
+    }
   }
 
   @override
@@ -53,32 +77,39 @@ class _BrandFilterWidgetState extends State<BrandFilterWidget> {
     return ListView.builder(
       scrollDirection: Axis.horizontal,
       itemCount: widget.brands.length,
-      itemBuilder: (context, index) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        child: GestureDetector(
-          onTap: () => _onBrandTap(widget.brands[index]),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
+      itemBuilder: (context, index) {
+        final brand = widget.brands[index];
+
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          child: FilterChip(
+            selectedColor: ColorsFrave.primaryColorFitsole,
+            showCheckmark: false,
+            backgroundColor: ColorsFrave.popColorFitsole,
+            shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
-            ),
-            height: 35,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 25),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Center(
-                child: Image.asset(
-                  "assets/${widget.brands[index]}.png",
-                  height: 34,
-                ),
+              side: BorderSide(
+                color: Colors.transparent,
               ),
             ),
+            label: Text(
+              brand.brand,
+              style: TextStyle(
+                color: ColorsFrave.primaryColorFitsole,
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            avatar: Image.asset(
+              "assets/${brand.brand}.png",
+              width: 30,
+              height: 30,
+              color: Colors.black,
+            ),
+            onSelected: (_) => _onBrandTap(brand),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

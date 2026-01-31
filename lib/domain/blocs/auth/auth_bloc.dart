@@ -70,5 +70,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   Future<void> _logout(LogOutEvent event, Emitter<AuthState> emit) async {
     await secureStorage.deleteSecureStorage();
     emit(LogOutState());
+    print('User is Logged out');
   }
 }

@@ -1,29 +1,15 @@
-// lib/models/promo_banner.dart
+import 'package:fitsole_flutter/domain/models/Product.dart';
 
 class PromoBanner {
-  final int id;
-  final String title;
-  final String imageUrl;
+  final Product product;
 
   PromoBanner({
-    required this.id,
-    required this.title,
-    required this.imageUrl,
+    required this.product,
   });
 
   factory PromoBanner.fromJson(Map<String, dynamic> json) {
     return PromoBanner(
-      id: json['id'],
-      title: json['title'],
-      imageUrl: json['imageUrl'],
+      product: Product.fromJson(json),
     );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'title': title,
-      'imageUrl': imageUrl,
-    };
   }
 }

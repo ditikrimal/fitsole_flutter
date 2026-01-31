@@ -1,15 +1,14 @@
 class Brand {
-  final String brand;
+  final String brand; // Keeping it as 'brand'
 
   Brand({required this.brand});
 
   factory Brand.fromJson(Map<String, dynamic> json) {
     return Brand(
-      brand: json['brand'],
+      brand: json[
+          'brand'], // Assuming 'brand' key in JSON corresponds to the brand's name
     );
   }
-
-  get name => null;
 
   Map<String, dynamic> toJson() {
     return {

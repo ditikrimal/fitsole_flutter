@@ -1,4 +1,5 @@
 import 'package:fitsole_flutter/domain/blocs/blocs.dart';
+import 'package:fitsole_flutter/domain/blocs/user/user_bloc.dart';
 import 'package:fitsole_flutter/presentation/components/widgets.dart';
 import 'package:fitsole_flutter/presentation/helpers/helpers.dart';
 import 'package:fitsole_flutter/presentation/helpers/validation_form.dart';
@@ -92,7 +93,7 @@ class _SignUpPageState extends State<SignUpPage> {
               child: const TextFitsole(
                 text: 'Log In',
                 fontSize: 17,
-                color: ColorsFrave.primaryColorFrave,
+                color: ColorsFrave.primaryColorFitsole,
                 fontWeight: FontWeight.w500,
               ),
               onPressed: () => Navigator.pushAndRemoveUntil(

@@ -69,7 +69,7 @@ class _VerifyOTPPageState extends State<VerifyOTPPage> {
         }
       },
       child: Scaffold(
-        backgroundColor: Color(0x69F4F4F4),
+        backgroundColor: Colors.white,
         appBar: AppBar(
           leading: IconButton(
             splashRadius: 20,
@@ -78,7 +78,7 @@ class _VerifyOTPPageState extends State<VerifyOTPPage> {
             onPressed: () => Navigator.pop(context),
           ),
           elevation: 0,
-          backgroundColor: Color(0x69F4F4F4),
+          backgroundColor: Colors.white,
         ),
         body: Center(
           child: Padding(

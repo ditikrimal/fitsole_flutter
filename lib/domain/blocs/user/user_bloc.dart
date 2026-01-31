@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:fitsole_flutter/domain/models/response/response_user.dart';
 import 'package:fitsole_flutter/domain/services/services.dart';
+import 'package:fitsole_flutter/domain/services/user_services.dart';
 import 'package:meta/meta.dart';
 
 part 'user_event.dart';
@@ -10,9 +11,7 @@ class UserBloc extends Bloc<UserEvent, UserState> {
   UserBloc() : super(UserInitial()) {
     on<OnAddNewUser>(_addNewUser);
     on<OnGetUserEvent>(_getUser);
-    on<OnUpdateProfilePictureEvent>(_updatePictureProfile);
-    on<OnUpdateInformationUserEvent>(_updateInformationUser);
-    on<OnUpdateStreetAdressEvent>(_updateStreetAddress);
+
     on<OnVerifyOTPEvent>(_verifyOTP);
   }
 
@@ -47,62 +46,6 @@ class UserBloc extends Bloc<UserEvent, UserState> {
 
       if (data.resp) {
         emit(SuccessUserState());
-      } else {
-        emit(FailureUserState(data.message));
-      }
-    } catch (e) {
-      emit(FailureUserState(e.toString()));
-    }
-  }
-
-  Future<void> _updatePictureProfile(
-      OnUpdateProfilePictureEvent event, Emitter<UserState> emit) async {
-    try {
-      emit(LoadingUserState());
-
-      final data = await userServices.updatePictureProfile(event.pathProfile);
-
-      if (data.resp) {
-        final user = await userServices.getUserById();
-        emit(SetUserState(user: user));
-      } else {
-        emit(FailureUserState(data.message));
-      }
-    } catch (e) {
-      emit(FailureUserState(e.toString()));
-    }
-  }
-
-  Future<void> _updateInformationUser(
-      OnUpdateInformationUserEvent event, Emitter<UserState> emit) async {
-    try {
-      emit(LoadingUserState());
-
-      final data = await userServices.updateInformationUser(event.firstname,
-          event.lastname, event.number, event.street, event.reference);
-
-      if (data.resp) {
-        final user = await userServices.getUserById();
-        emit(SetUserState(user: user));
-      } else {
-        emit(FailureUserState(data.message));
-      }
-    } catch (e) {
-      emit(FailureUserState(e.toString()));
-    }
-  }
-
-  Future<void> _updateStreetAddress(
-      OnUpdateStreetAdressEvent event, Emitter<UserState> emit) async {
-    try {
-      emit(LoadingUserState());
-
-      final data =
-          await userServices.updateStreetAddress(event.street, event.reference);
-
-      if (data.resp) {
-        final user = await userServices.getUserById();
-        emit(SetUserState(user: user));
       } else {
         emit(FailureUserState(data.message));
       }

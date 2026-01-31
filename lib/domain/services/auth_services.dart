@@ -56,9 +56,6 @@ class AuthServices {
         },
       );
 
-      print('Response status: ${resp.statusCode}');
-      print('Response body: ${resp.body}');
-
       final responseBody = jsonDecode(resp.body);
 
       if (resp.statusCode == 200) {

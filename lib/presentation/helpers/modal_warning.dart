@@ -8,44 +8,76 @@ void modalWarning(
   showDialog(
     context: context,
     barrierDismissible: false,
-    barrierColor: Colors.black12,
+    barrierColor: Colors.black.withOpacity(0.5), // Softer barrier color
     builder: (context) => AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+      backgroundColor: Colors.transparent, // Transparent background
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16.0), // Modern rounded corners
+      ),
       content: Container(
-        padding: const EdgeInsets.all(10.0),
-        height: MediaQuery.of(context).size.height * 0.28,
+        decoration: BoxDecoration(
+          color: Colors.grey[100], // Light grey background
+          borderRadius: BorderRadius.circular(16.0),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1), // Soft shadow
+              blurRadius: 12,
+              offset: Offset(0, 4),
+            ),
+          ],
+        ),
+        height: MediaQuery.of(context).size.height * 0.30,
+        width: MediaQuery.of(context).size.width * 0.90,
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const Icon(
-              Icons.warning_rounded,
-              color: Colors.black,
+            Icon(
+              Icons.warning_amber_rounded,
+              color: Colors.orangeAccent, // Softer color for the icon
               size: 50,
             ),
+            SizedBox(height: 15),
             TextFitsole(
-                text: errorStatus, fontSize: 17, fontWeight: FontWeight.w400),
+              text: errorStatus,
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              textAlign: TextAlign.center,
+              color: Colors.black87, // Clean and modern text color
+            ),
+            SizedBox(height: 10),
             TextFitsole(
               text: text,
               fontSize: 14,
               maxLines: 2,
               fontWeight: FontWeight.w400,
               textAlign: TextAlign.center,
+              color: Colors.grey[700]!, // Neutral text color
             ),
-            InkWell(
-              onTap: () {
+            SizedBox(height: 30),
+            ElevatedButton(
+              onPressed: () {
                 Navigator.pop(context);
               },
-              child: Container(
-                alignment: Alignment.center,
-                height: 35,
-                width: 150,
-                decoration: BoxDecoration(
-                    color: ColorsFrave.primaryColorFrave,
-                    borderRadius: BorderRadius.circular(5.0)),
-                child: const TextFitsole(
-                    text: 'Proceed', color: Colors.white, fontSize: 17),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.transparent, // Flat design button
+                shadowColor: Colors.transparent, // No shadow
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8.0),
+                  side: BorderSide(
+                      color: Colors.grey[300]!, width: 2), // Border color
+                ),
+                padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
               ),
-            )
+              child: Text(
+                'Proceed',
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87, // Consistent text color with modal
+                ),
+              ),
+            ),
           ],
         ),
       ),

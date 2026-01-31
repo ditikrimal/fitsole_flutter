@@ -1,22 +1,25 @@
-part of 'cart_bloc.dart';
-
-@immutable
 abstract class CartEvent {}
 
+class AddToCartEvent extends CartEvent {
+  final int productId;
+  final int quantity;
+  final String size;
+  final String color;
 
-class OnSelectCardEvent extends CartEvent {
-  final CreditCardFrave creditCardFrave;
-
-  OnSelectCardEvent(this.creditCardFrave);
+  AddToCartEvent(
+    this.productId,
+    this.quantity,
+    this.size,
+    this.color,
+  );
 }
 
+class RemoveFromCartEvent extends CartEvent {
+  final int productId;
+  final String size;
+  final String color;
 
-class OnCancelCart extends CartEvent {}
-
-
-class OnMakePaymentEvent extends CartEvent {
-  final String amount;
-  final CreditCardFrave creditCardFrave;
-
-  OnMakePaymentEvent({ required this.amount, required this.creditCardFrave });
+  RemoveFromCartEvent(this.productId, this.size, this.color);
 }
+
+class FetchCartItemsEvent extends CartEvent {}

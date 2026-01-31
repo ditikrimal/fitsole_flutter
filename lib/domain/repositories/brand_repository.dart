@@ -20,7 +20,6 @@ class BrandRepository {
         final Map<String, dynamic> jsonResponse = jsonDecode(response.body);
         if (jsonResponse['resp']) {
           final List<dynamic> data = jsonResponse['brands'];
-          print(jsonResponse);
           return data.map((item) => Brand.fromJson(item)).toList();
         } else {
           throw Exception('Failed to load brands: ${jsonResponse['message']}');

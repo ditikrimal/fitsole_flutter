@@ -18,7 +18,7 @@ void modalAddCartSuccess(BuildContext context, String image) {
                 const TextFitsole(
                     text: 'Frave Shop',
                     fontSize: 22,
-                    color: ColorsFrave.primaryColorFrave,
+                    color: ColorsFrave.primaryColorFitsole,
                     fontWeight: FontWeight.w500),
                 const SizedBox(height: 20),
                 Row(

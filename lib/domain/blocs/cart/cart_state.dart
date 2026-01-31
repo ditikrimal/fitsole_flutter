@@ -1,42 +1,26 @@
-part of 'cart_bloc.dart';
+import 'package:fitsole_flutter/domain/models/CartItem.dart';
 
-@immutable
-abstract class CartState {
+// Cart States
+abstract class CartState {}
 
-  final String totalAmount;
-  final String currency;
-  final bool? cardActive;
-  final CreditCardFrave? creditCardFrave;
+class CartInitialState extends CartState {}
 
+class CartLoadingState extends CartState {}
 
-  const CartState({
-    this.totalAmount = '00.0', 
-    this.currency    = 'USD',
-    this.cardActive,
-    this.creditCardFrave 
-  });
+class CartSuccessState extends CartState {
+  final String message;
 
-  // String get amountPayString => '${ ( this.totalAmount * 100 ).floor() }';
+  CartSuccessState(this.message);
 }
 
-class CartInitial extends CartState {
+class CartLoadedState extends CartState {
+  final List<CartItem> cartItems;
 
-  CartInitial():super(cardActive: false);
+  CartLoadedState(this.cartItems);
 }
 
-class LoadingPaymentState extends CartState {}
+class CartErrorState extends CartState {
+  final String error;
 
-class SuccessPaymentState extends CartState {}
-
-class FailurePaymentState extends CartState {
-  final String err;
-
-  FailurePaymentState(this.err);
-}
-
-class SetActiveCardState extends CartState {
-  final bool active;
-  final CreditCardFrave creditCard;
-
-  SetActiveCardState({required this.active, required this.creditCard}): super(cardActive: active, creditCardFrave: creditCard);
+  CartErrorState(this.error);
 }

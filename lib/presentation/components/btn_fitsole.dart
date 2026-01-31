@@ -22,7 +22,7 @@ class BtnFrave extends StatelessWidget {
       this.border = 8.0,
       this.colorText = Colors.white,
       this.fontSize = 19,
-      this.backgroundColor = ColorsFrave.primaryColorFrave,
+      this.backgroundColor = ColorsFrave.primaryColorFitsole,
       this.fontWeight = FontWeight.normal,
       this.icon = const Icon(Icons.email),
       this.isTitle = false})

@@ -1,4 +1,3 @@
-// lib/domain/blocs/product/ProductState.dart
 part of 'ProductBloc.dart';
 
 abstract class ProductState extends Equatable {
@@ -12,24 +11,76 @@ class ProductInitial extends ProductState {}
 
 class ProductsLoading extends ProductState {}
 
-class ProductsLoaded extends ProductState {
-  final List<Product> products;
-  final bool hasReachedMax;
+class ProductDataLoaded extends ProductState {
+  final List<Product> allProducts;
+  final List<Product> popularProducts;
+  final List<Product> latestProducts;
+  final List<Product> filteredProducts;
+  final List<Product> searchResults;
 
-  ProductsLoaded({required this.products, required this.hasReachedMax});
+  final bool allProductsHasReachedMax;
+  final bool popularProductsHasReachedMax;
+  final bool latestProductsHasReachedMax;
+  final bool filteredProductsHasReachedMax;
+  final bool searchResultsHasReachedMax;
 
-  ProductsLoaded copyWith({
-    List<Product>? products,
-    bool? hasReachedMax,
+  const ProductDataLoaded({
+    this.allProducts = const [],
+    this.popularProducts = const [],
+    this.latestProducts = const [],
+    this.filteredProducts = const [],
+    this.searchResults = const [],
+    this.allProductsHasReachedMax = false,
+    this.popularProductsHasReachedMax = false,
+    this.latestProductsHasReachedMax = false,
+    this.filteredProductsHasReachedMax = false,
+    this.searchResultsHasReachedMax = false,
+  });
+
+  ProductDataLoaded copyWith({
+    List<Product>? allProducts,
+    List<Product>? popularProducts,
+    List<Product>? latestProducts,
+    List<Product>? filteredProducts,
+    List<Product>? searchResults,
+    bool? allProductsHasReachedMax,
+    bool? popularProductsHasReachedMax,
+    bool? latestProductsHasReachedMax,
+    bool? filteredProductsHasReachedMax,
+    bool? searchResultsHasReachedMax,
   }) {
-    return ProductsLoaded(
-      products: products ?? this.products,
-      hasReachedMax: hasReachedMax ?? this.hasReachedMax,
+    return ProductDataLoaded(
+      allProducts: allProducts ?? this.allProducts,
+      popularProducts: popularProducts ?? this.popularProducts,
+      latestProducts: latestProducts ?? this.latestProducts,
+      filteredProducts: filteredProducts ?? this.filteredProducts,
+      searchResults: searchResults ?? this.searchResults,
+      allProductsHasReachedMax:
+          allProductsHasReachedMax ?? this.allProductsHasReachedMax,
+      popularProductsHasReachedMax:
+          popularProductsHasReachedMax ?? this.popularProductsHasReachedMax,
+      latestProductsHasReachedMax:
+          latestProductsHasReachedMax ?? this.latestProductsHasReachedMax,
+      filteredProductsHasReachedMax:
+          filteredProductsHasReachedMax ?? this.filteredProductsHasReachedMax,
+      searchResultsHasReachedMax:
+          searchResultsHasReachedMax ?? this.searchResultsHasReachedMax,
     );
   }
 
   @override
-  List<Object> get props => [products];
+  List<Object> get props => [
+        allProducts,
+        popularProducts,
+        latestProducts,
+        filteredProducts,
+        searchResults,
+        allProductsHasReachedMax,
+        popularProductsHasReachedMax,
+        latestProductsHasReachedMax,
+        filteredProductsHasReachedMax,
+        searchResultsHasReachedMax,
+      ];
 }
 
 class ProductError extends ProductState {

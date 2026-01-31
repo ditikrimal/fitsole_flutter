@@ -21,8 +21,21 @@ class CategoryRepository {
         final Map<String, dynamic> jsonResponse = jsonDecode(response.body);
         if (jsonResponse['resp']) {
           final List<dynamic> data = jsonResponse['shoecategory'];
-          print(data.map((item) => ShoeCategory.fromJson(item)).toList());
-          return data.map((item) => ShoeCategory.fromJson(item)).toList();
+          final categories = data
+              .map((item) {
+                try {
+                  // Print each item before conversion
+                  return ShoeCategory.fromJson(item);
+                } catch (e) {
+                  print('Error processing item: $item, error: $e');
+                  return null; // Return null in case of an error
+                }
+              })
+              .where((item) => item != null)
+              .cast<ShoeCategory>()
+              .toList(); // Filter out nulls and cast to non-nullable
+
+          return categories;
         } else {
           throw Exception(
               'Failed to load category: ${jsonResponse['message']}');
