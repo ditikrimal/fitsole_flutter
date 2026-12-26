@@ -26,8 +26,8 @@ const dbConfig = {
 const transporter = nodemailer.createTransport({
   service: "Gmail",
   auth: {
-    user: "fitsoleflutter@gmail.com",
-    pass: "ttbq wsrp egch mkna",
+    user: process.env.MAIL_USER,
+    pass: process.env.MAIL_PASS,
   },
 });
 

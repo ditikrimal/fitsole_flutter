@@ -68,13 +68,17 @@ CREATE TABLE orderitems (id INT AUTO_INCREMENT PRIMARY KEY, order_id INT, produc
 On Linux, set `lower_case_table_names=1`, because the code mixes `Users` and `users`.
 </details>
 
-**2. Backend.** Set your MySQL login and your own mail account at the top of `backend/index.js`, then:
+**2. Backend.** Set your MySQL login at the top of `backend/index.js`. The mail account that sends the codes comes from two environment variables:
 
-```bash
+```bat
 cd backend
 npm install
-npm start          # http://localhost:3000
+set MAIL_USER=you@gmail.com
+set MAIL_PASS=your-app-password
+npm start
 ```
+
+The API runs at `http://localhost:3000`. On macOS or Linux, use `export` in place of `set`.
 
 To create an admin:
 
